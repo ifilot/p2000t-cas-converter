@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BASIC naar CAS · Philips P2000T</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="converter.js"></script>
 <script defer src="app.js"></script>
@@ -47,8 +48,10 @@
 <section class="output">
   <h2><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/><path d="M6 20L8 16H16L18 20"/></svg><span data-en="Cassette output">Cassettebestand</span></h2>
   <div class="tape"><img src="cassette.svg" alt=""><span id="label"></span></div>
-  <label for="name"><span data-en="File name">Bestandsnaam</span></label>
-  <div class="filename"><input id="name" value="DEMO" maxlength="16" autocomplete="off" spellcheck="false"><span>.cas</span></div>
+  <label for="name"><span data-en="Download filename">Bestandsnaam voor download</span></label>
+  <div class="filename"><input id="name" value="DEMO" maxlength="100" autocomplete="off" spellcheck="false"><span>.cas</span></div>
+  <label for="header-name"><span data-en="Name in CAS header">Naam in CAS-header</span><small data-en="Optional · max. 16" >Optioneel · max. 16</small></label>
+  <div class="filename"><input id="header-name" maxlength="16" placeholder="DEMO" autocomplete="off" spellcheck="false"><span>.BAS</span></div>
   <button id="download"><svg viewBox="0 0 24 24"><path d="M12 2V15M6 9L12 15L18 9M3 15V21H21V15"/></svg>Download .CAS</button>
 </section>
 </div>
@@ -80,7 +83,7 @@
  <ol>
  <li>Typ of plak je programma in de editor. Geef elke regel een uniek nummer van 0 tot en met 65529. De omzetter sorteert de regels op nummer.</li>
  <li>Gebruik maximaal 255 afdrukbare ASCII-tekens per regel. Gebruik CHR$() voor stuurtekens. De omzetter controleert de regelnummers en het bestandsformaat. Test de BASIC-opdrachten op de P2000T.</li>
- <li>Kies een naam van maximaal 16 tekens en download het .cas-bestand. Dezelfde naam komt op de cassette te staan.</li>
+ <li>Kies een bestandsnaam voor de download. De P2000T toont de naam uit de CAS-header. Laat dat veld leeg om de bestandsnaam zonder .cas te gebruiken. De naam in de header mag maximaal 16 tekens bevatten.</li>
  <li>Open het bestand in een P2000T-emulator met de BASIC-cartridge. Spoel de cassette terug, typ <code>CLOAD</code> en druk op Enter. Doe hetzelfde met <code>RUN</code>.</li>
  </ol>
  <p>Bewaar je werk voordat je de pagina verlaat. De editor bewaart geen kopie.</p>
@@ -89,7 +92,7 @@
  <ol>
  <li>Type or paste Philips Cassette BASIC into the editor. Each line needs a unique number from 0 to 65529. Lines are saved in numeric order.</li>
  <li>Use printable ASCII and up to 255 characters per line. Use CHR$() for control codes. The converter checks the file format and line numbers. Test your BASIC syntax on the machine.</li>
- <li>Choose a name of up to 16 characters and download the .cas file. The same name appears on the tape.</li>
+ <li>Choose a download filename. The P2000T displays the name in the CAS header. Leave that field blank to use the download name without .cas. The header name can contain up to 16 characters.</li>
  <li>Mount the file in a P2000T emulator with the BASIC cartridge. Rewind the tape, enter <code>CLOAD</code>, then <code>RUN</code>.</li>
  </ol>
  <p>Save your work before leaving. The editor keeps no copies.</p>

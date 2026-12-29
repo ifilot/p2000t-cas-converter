@@ -4,11 +4,14 @@
 
 GitHub Actions runs the tests and assembles the site on pull requests and pushes to main. Successful builds on main deploy directly to GitHub Pages using a Pages artifact.
 
-Open index.html directly or copy index.html, style.css, cassette.svg, app.js and
+Open index.html directly or copy index.html, style.css, favicon.svg, cassette.svg, app.js and
 converter.js to any static web host. No build, network access or ROM is needed.
 Run the regression tests with `node converter.test.js`.
 
-Enter numbered Philips Cassette BASIC lines, choose a tape name and download.
+Enter numbered Philips Cassette BASIC lines, choose a filename and click Download .CAS.
+The optional CAS header name sets the program name shown by the P2000T in every
+block. When blank, it follows the download name without the .cas extension.
+For a long download name, specify a separate header name of up to 16 characters.
 Mount the image in M2000 with a BASIC cartridge, rewind, then enter `CLOAD`
 and `RUN` separately. The byte count shows the program size before tape padding.
 

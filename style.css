@@ -39,10 +39,12 @@ pre{overflow:hidden;pointer-events:none}
 #state.error:before{background:#db5622}
 #stats{white-space:pre}
 .output{padding:23px 26px 26px}
-.tape{position:relative;width:89%;margin:30px auto;filter:drop-shadow(0 6px 5px #31240524)}
+.tape{position:relative;width:90%;margin:22px auto;container-type:inline-size;filter:drop-shadow(0 5px 4px #31240526)}
 .tape img{display:block;width:100%}
-.tape span{position:absolute;top:11.5%;left:20%;font:bold 16px/1.4 var(--mono);letter-spacing:.06em}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
+.tape span{position:absolute;top:5.7%;left:17%;max-width:66%;overflow:hidden;white-space:pre;font:bold 5.7cqw/1.25 var(--mono);letter-spacing:.05em}
+.filename + label{margin-top:16px}
+label small{color:var(--muted);font-weight:400;font-size:12px}
+label{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;font-weight:600;font-size:14px;margin-bottom:9px}
 .filename{border:1px solid #cecec7;border-radius:8px;padding:0 14px;height:46px;color:#777872;font:16px var(--mono)}
 .filename:focus-within{outline:2px solid #ea702d}
 input{border:none;outline:none;min-width:0;flex:1;color:var(--ink);font:inherit}
@@ -65,7 +67,7 @@ nav{height:64px}
 textarea,pre{padding:16px;font-size:14px}
 h2{font-size:16px;gap:7px}
 }
-@media(max-width:420px){.actions svg{display:none}.output{padding:20px}.status{font-size:12px}.tape span{font-size:14px}}
+@media(max-width:420px){.actions svg{display:none}.output{padding:20px}.status{font-size:12px}}
 @media(forced-colors:active){pre{display:none}textarea{color:CanvasText}}
 html[lang=nl] div[lang=en],html[lang=en] div[lang=nl]{display:none}
 .tools,.languages{display:flex;align-items:center;gap:22px}

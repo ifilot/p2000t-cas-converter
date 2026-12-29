@@ -85,7 +85,7 @@ const Cassette = (() => {
 
   function pack(program, name, language = 'en') {
     if (!/^[\w -]{1,16}$/.test(name) || !name.trim())
-      throw Error(language === 'nl' ? 'Gebruik 1–16 letters, cijfers, spaties, koppeltekens of lage streepjes.' : 'Use 1–16 letters, digits, spaces, hyphens or underscores.');
+      throw Error(language === 'nl' ? 'Vul voor de CAS-header 1–16 letters (A–Z), cijfers, spaties, koppeltekens of lage streepjes in.' : 'Enter a CAS header name using 1–16 letters (A–Z), digits, spaces, hyphens or underscores.');
     const blocks = Math.ceil(program.length / 1024);
     const file = new Uint8Array(blocks * 1280);
     for (let i = 0; i < blocks; i++) {

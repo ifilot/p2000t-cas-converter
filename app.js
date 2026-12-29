@@ -2,6 +2,7 @@
 const get = id => document.getElementById(id);
 const source = get('source');
 const nameInput = get('name');
+const headerName = get('header-name');
 const highlight = get('highlight');
 const state = get('state');
 const download = get('download');
@@ -61,12 +62,16 @@ function render() {
 }
 
 function update() {
-  const name = nameInput.value.trim();
+  const filename = nameInput.value.trim();
+  headerName.placeholder = filename;
+  const name = headerName.value.trim() || filename;
+  const nl = language === 'nl';
   get('label').textContent = name;
   try {
     const {program, count} = Cassette.compile(source.value, language);
+    if (!filename || /[<>:"/\\|?*]/.test(filename))
+      throw Error(nl ? 'Kies een geldige bestandsnaam voor de download.' : 'Enter a valid download filename.');
     const file = Cassette.pack(program, name, language);
-    const nl = language === 'nl';
     state.textContent = program.length > 0xa000 - 0x6547
       ? (nl ? 'Geheugenuitbreiding nodig' : 'Requires expanded RAM')
       : (nl ? 'Klaar voor omzetting' : 'Ready to convert');
@@ -85,7 +90,7 @@ function update() {
 
 source.oninput = render;
 source.onscroll = syncScroll;
-nameInput.oninput = update;
+nameInput.oninput = headerName.oninput = update;
 get('help').onclick = () => document.querySelector('dialog').showModal();
 function replaceSource(value) {
   previous = source.value;
