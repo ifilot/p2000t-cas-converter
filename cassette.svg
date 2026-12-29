@@ -13,7 +13,26 @@
     <linearGradient id="ring" x2=".3" y2="1">
       <stop stop-color="white"/><stop offset=".28" stop-color="#6595c5"/><stop offset=".6" stop-color="#375e84"/><stop offset="1" stop-color="#cee8fa"/>
     </linearGradient>
-    <pattern id="lines" width="2.7" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="#f8f6e8" stroke-width=".8"/></pattern>
+    <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M1 0V3" stroke="#f8f6e8" stroke-opacity=".48" stroke-width=".85"/>
+    </pattern>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#647286"/><stop offset=".35" stop-color="#b9c9de"/>
+      <stop offset=".48" stop-color="#f6faff"/><stop offset=".55" stop-color="#718096"/>
+      <stop offset=".9" stop-color="#a8b7ce"/><stop offset="1" stop-color="#54637b"/>
+    </linearGradient>
+    <linearGradient id="tape" x2="0" y2="1">
+      <stop stop-color="#110f17"/><stop offset=".33" stop-color="#2a2430"/>
+      <stop offset=".85" stop-color="#514356"/><stop offset="1" stop-color="#221d28"/>
+    </linearGradient>
+    <g id="guide">
+      <path fill="url(#edge)" stroke="#66758c" d="M49 200H73L80 204H112L117 208V218L112 220H82L77 215H49Z"/>
+      <path fill="#42516b" d="M54 204H69V213H54ZM84 208H108V217H84Z"/>
+      <path fill="#c6d5e9" opacity=".56" d="M84 210H108V217H84Z"/>
+      <path fill="none" stroke="#eaf3ff" stroke-width="2" d="M52 214V203H71V213M81 218V207H111V218"/>
+      <circle cx="92" cy="199" r="6" fill="#758297" stroke="#e5edf8"/>
+      <circle cx="92" cy="198" r="3" fill="#c2ccda"/>
+    </g>
     <g id="post">
       <circle r="14" fill="url(#plastic)" stroke="#767572"/>
       <circle r="11" fill="#141619" stroke="#6b6c71" stroke-width="2"/>
@@ -28,23 +47,30 @@
       <path d="M-28 -16Q-19 -34 0 -33" stroke="white" stroke-width="3" fill="none" opacity=".8"/>
     </g>
   </defs>
-  <path fill="url(#plastic)" stroke="#767970" stroke-width="2" d="M19 2H341Q358 2 358 19V188Q358 207 341 207H311V215H285V220H248V211H191V221H169V211H112V220H75V215H49V207H19Q2 207 2 188V19Q2 2 19 2Z"/>
-  <rect x="5" y="5" width="350" height="196" rx="14" fill="none" stroke="#fff" stroke-width="2"/>
-  <path d="M50 205H310M115 210Q137 202 166 208M194 208Q223 202 245 210" fill="none" stroke="#55595d" stroke-width="4"/>
-  <path d="M80 212H108M252 212H280M174 215H186" stroke="white" stroke-width="4"/>
+  <!-- The exposed tape runs behind three transparent guides. -->
+  <rect x="98" y="196" width="164" height="22" rx="4" fill="url(#tape)"/>
+  <path d="M106 216H254" stroke="#a192a4" stroke-width="1.5"/>
+  <path fill="url(#edge)" stroke="#637189" d="M2 179H358V193Q358 211 341 211H287L272 201H211L198 204H162L149 201H88L73 211H19Q2 211 2 193Z"/>
+  <path fill="url(#plastic)" stroke="#767970" stroke-width="1.5" d="M19 2H341Q358 2 358 19V185Q358 203 341 203H249Q229 195 190 203H170Q131 195 111 203H19Q2 203 2 185V19Q2 2 19 2Z"/>
+  <path d="M5 184V19Q5 5 19 5H341Q355 5 355 19V184" fill="none" stroke="white" stroke-width="2"/>
+  <use href="#guide"/><use href="#guide" transform="translate(360 0) scale(-1 1)"/>
+  <path fill="url(#edge)" stroke="#637189" d="M168 198H192V205L188 208V219L185 221H175L172 219V208L168 205Z"/>
+  <path fill="#535f78" d="M175 207H185V218H175Z"/>
+  <path fill="none" stroke="#edf6ff" stroke-width="1.5" d="M173 207V219H187V207M114 203Q139 196 168 203M192 203Q221 196 246 203"/>
   <use href="#post" x="21" y="21"/><use href="#post" x="339" y="21"/>
   <path fill="url(#blue)" stroke="#1454a7" d="M39 7H321V16Q321 40 347 40H352V181Q352 196 337 196H23Q8 196 8 181V40H13Q39 40 39 16Z"/>
   <g fill="#f9f8ed">
     <rect x="44" y="11" width="268" height="26" rx="13"/>
     <rect x="18" y="178" width="154" height="15" rx="7.5"/>
-    <path d="M188 40H304V195H188Z" fill="url(#lines)"/>
-    <g transform="translate(193 148)" fill-rule="evenodd">
-      <path d="M0 0H19V23H7V40H0ZM7 7V16H12V7ZM22 0H41V23H29V33H41V40H22V16H34V7H29V12H22Z"/>
-      <path id="zero" d="M44 0H63V40H44ZM51 7V33H56V7Z"/>
-      <use href="#zero" x="22"/><use href="#zero" x="44"/>
+    <path d="M184 40H306V195H184Z" fill="url(#lines)"/>
+    <g transform="translate(185 145)" fill-rule="evenodd">
+      <path d="M0 0H20V24H7V43H0ZM7 7V17H13V7Z"/>
+      <path d="M24 0H44V17L31 32V36H44V43H24V29L37 14V7H31V12H24Z"/>
+      <path id="zero" d="M48 0H68V43H48ZM55 7V36H61V7Z"/>
+      <use href="#zero" x="24"/><use href="#zero" x="48"/>
     </g>
     <g font-family="Arial,sans-serif" font-weight="bold">
-      <text x="20" y="172" font-size="29" stroke="#f9f8ed" stroke-width=".9" letter-spacing="1">PHILIPS</text>
+      <text x="20" y="172" font-size="29" stroke="#f9f8ed" stroke-width="1" textLength="111" lengthAdjust="spacingAndGlyphs">PHILIPS</text>
       <text x="33" y="132" font-size="14" text-anchor="middle">A</text>
       <circle cx="33" cy="127" r="10" stroke="#f9f8ed" stroke-width="2" fill="none"/>
       <g transform="translate(342 180) rotate(-90)">
@@ -52,7 +78,7 @@
         <text x="0" y="-3" font-size="17">© PHILIPS</text>
         <text x="94" y="-4" font-size="14" fill="#223048">1983</text>
       </g>
-      <text x="33" y="189" fill="#25394e" font-weight="400" font-size="13" letter-spacing="1">5103 100 51301</text>
+      <text x="32" y="189" textLength="126" lengthAdjust="spacingAndGlyphs" fill="#25394e" font-weight="400" font-size="13" letter-spacing="1">5103 100 51301</text>
       <text x="33" y="59" font-size="6" text-anchor="middle">PHILIPS</text>
     </g>
     <g fill="none" stroke="#f9f8ed" stroke-width="1.2">
