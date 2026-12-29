@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BASIC to CAS · Philips P2000T</title>
+<title>BASIC naar CAS · Philips P2000T</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="converter.js"></script>
 <script defer src="app.js"></script>
@@ -11,45 +11,81 @@
 <body>
 <header><nav>
   <div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><path fill="currentColor" d="M3 0H33V3H36V23H33V26H3V23H0V3H3ZM4 4V20H32V4ZM6 27H30V30H6Z" fill-rule="evenodd"/><path fill="#e35828" d="M9 10H12V13H15V16H12V18H9V15H11V13H9ZM17 16H26V18H17Z"/></svg>P2000T</div>
-  <button id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>How to use</button>
+  <div class="tools">
+  <div class="languages">
+    <button lang="nl" aria-label="Nederlands" aria-pressed="true" id="nl">NL</button>
+    <button lang="en" aria-label="English" aria-pressed="false" id="en">EN</button>
+  </div>
+  <button id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-en="How to use">Uitleg</span></button>
+  </div>
 </nav></header>
 <main>
-<h1>BASIC <svg viewBox="0 0 42 32" aria-label="to"><path fill="#e85825" d="M0 13H29L20 4L24 0L40 16L24 32L20 28L29 19H0Z"/></svg> CAS</h1>
-<p class="intro">Convert Philips P2000T BASIC code into a downloadable cassette file.</p>
+<h1>BASIC <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#e85825" d="M0 13H29L20 4L24 0L40 16L24 32L20 28L29 19H0Z"/></svg> CAS</h1>
+<p class="intro"><span data-en="Convert Philips P2000T BASIC code into a downloadable cassette file.">Zet BASIC-code voor de Philips P2000T om in een cassettebestand.</span></p>
 <div class="grid">
 <section class="editor">
   <div class="toolbar">
-    <h2><svg viewBox="0 0 24 24"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21"/></svg>BASIC source</h2>
+    <h2><svg viewBox="0 0 24 24"><path d="M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21"/></svg><span data-en="BASIC source">BASIC-code</span></h2>
     <div class="actions">
-      <button id="example"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/></svg>Example</button>
-      <button id="clear" title="Clear source"><svg viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></svg>Clear</button>
+      <button id="example"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/></svg><span data-en="Example">Voorbeeld</span></button>
+      <button id="clear"><svg viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/></svg><span data-en="Clear">Wissen</span></button>
     </div>
   </div>
   <div class="code">
     <pre id="highlight" aria-hidden="true"></pre>
-    <textarea id="source" aria-label="BASIC source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="10 PRINT &quot;HELLO&quot;">10 REM P2000T DEMO
+    <textarea id="source" aria-label="BASIC-code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="10 PRINT &quot;HALLO&quot;">10 REM P2000T DEMO
 20 PRINT CHR$(12)
-30 PRINT "HELLO, P2000T!"
+30 PRINT "HALLO, P2000T!"
 40 PRINT
 50 FOR I = 1 TO 10
-60 PRINT I; " SQUARED IS "; I * I
+60 PRINT I; " IN HET KWADRAAT IS "; I * I
 70 NEXT I
 80 END</textarea>
   </div>
   <div class="status"><span id="state" role="status"></span><span id="stats"></span></div>
 </section>
 <section class="output">
-  <h2><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/><path d="M6 20L8 16H16L18 20"/></svg>Cassette output</h2>
+  <h2><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/><path d="M6 20L8 16H16L18 20"/></svg><span data-en="Cassette output">Cassettebestand</span></h2>
   <div class="tape"><img src="cassette.svg" alt=""><span id="label"></span></div>
-  <label for="name">File name</label>
+  <label for="name"><span data-en="File name">Bestandsnaam</span></label>
   <div class="filename"><input id="name" value="DEMO" maxlength="16" autocomplete="off" spellcheck="false"><span>.cas</span></div>
   <button id="download"><svg viewBox="0 0 24 24"><path d="M12 2V15M6 9L12 15L18 9M3 15V21H21V15"/></svg>Download .CAS</button>
 </section>
 </div>
-<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7A4 4 0 0 1 16 7V10M12 15V17"/></svg>Everything runs locally in your browser.</footer>
+<section class="guide">
+  <div lang="nl">
+    <h2>Wat gebeurt er met je BASIC-code?</h2>
+    <p>Je typt leesbare tekst, bijvoorbeeld <code>10 PRINT "HI"</code>. De P2000T bewaart de opdracht <code>PRINT</code> als één byte (<code>A5</code> in hexadecimale schrijfwijze). Zo’n code heet een <em>token</em>. De tekst tussen aanhalingstekens blijft gewoon <code>HI</code>. Met <code>LIST</code> zie je op de P2000T weer het woord <code>PRINT</code>.</p>
+    <details>
+      <summary>Hoe zit een .cas-bestand in elkaar?</summary>
+      <p>De omzetter voegt aan elke regel het adres van de volgende regel, het regelnummer en een afsluitende nulbyte toe. Twee extra nulbytes markeren het einde van het programma. Voor het voorbeeld hierboven zijn dat in totaal 13 bytes.</p>
+      <p>Elk cassetteblok begint met een kop van 256 bytes en heeft ruimte voor 1024 bytes aan programmagegevens. De omzetter vult de kop in met onder meer de naam, het bestandstype, het laadadres, de programmalengte en het aantal resterende blokken, inclusief dit blok. Ongebruikte ruimte vult hij met nullen. Zo wordt het voorbeeld een .cas-bestand van 1280 bytes.</p>
+    </details>
+  </div>
+  <div lang="en">
+    <h2>What happens to your BASIC code?</h2>
+    <p>You type readable text such as <code>10 PRINT "HI"</code>. The P2000T stores the command <code>PRINT</code> as a single byte (<code>A5</code> in hexadecimal). This code is called a <em>token</em>. The text inside the quotes stays <code>HI</code>. Type <code>LIST</code> on the P2000T and you’ll see the word <code>PRINT</code> again.</p>
+    <details>
+      <summary>What’s inside a .cas file?</summary>
+      <p>The converter adds the address of the next line, the line number and a terminating zero byte to each line. Two more zero bytes mark the end of the program. That brings the example above to 13 bytes.</p>
+      <p>Each cassette block starts with a 256-byte header and holds up to 1024 bytes of program data. The converter writes the name, file type, load address, program length and remaining block count (including this block) into the header. It fills unused space with zeros, so the example becomes a 1280-byte .cas file.</p>
+    </details>
+  </div>
+</section>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7A4 4 0 0 1 16 7V10M12 15V17"/></svg><span data-en="Everything runs locally in your browser.">Alles gebeurt lokaal in je browser.</span></footer>
 </main>
 <dialog>
- <h2>How to use</h2>
+ <h2><span data-en="How to use">Uitleg</span></h2>
+ <div lang="nl">
+ <ol>
+ <li>Typ of plak je programma in de editor. Geef elke regel een uniek nummer van 0 tot en met 65529. De omzetter sorteert de regels op nummer.</li>
+ <li>Gebruik maximaal 255 afdrukbare ASCII-tekens per regel. Gebruik CHR$() voor stuurtekens. De omzetter controleert de regelnummers en het bestandsformaat. Test de BASIC-opdrachten op de P2000T.</li>
+ <li>Kies een naam van maximaal 16 tekens en download het .cas-bestand. Dezelfde naam komt op de cassette te staan.</li>
+ <li>Open het bestand in een P2000T-emulator met de BASIC-cartridge. Spoel de cassette terug, typ <code>CLOAD</code> en druk op Enter. Doe hetzelfde met <code>RUN</code>.</li>
+ </ol>
+ <p>Bewaar je werk voordat je de pagina verlaat. De editor bewaart geen kopie.</p>
+ </div>
+ <div lang="en">
  <ol>
  <li>Type or paste Philips Cassette BASIC into the editor. Each line needs a unique number from 0 to 65529. Lines are saved in numeric order.</li>
  <li>Use printable ASCII and up to 255 characters per line. Use CHR$() for control codes. The converter checks the file format and line numbers. Test your BASIC syntax on the machine.</li>
@@ -57,6 +93,7 @@
  <li>Mount the file in a P2000T emulator with the BASIC cartridge. Rewind the tape, enter <code>CLOAD</code>, then <code>RUN</code>.</li>
  </ol>
  <p>Save your work before leaving. The editor keeps no copies.</p>
- <form method="dialog"><button>Got it</button></form>
+ </div>
+ <form method="dialog"><button><span data-en="Got it">Sluiten</span></button></form>
 </dialog>
 </body></html>

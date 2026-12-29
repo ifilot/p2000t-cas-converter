@@ -44,3 +44,19 @@ test('invalid input', () => {
     assert.throws(()=>compile(s));
   assert.throws(()=>pack(compile('0 END').program,'A/B'));
 });
+
+test('whole cassette matches BASIC 1.1 NL CSAVE "DEMO" in M2000', () => {
+  const {program} = compile('10 PRINT "HI"');
+  const expected = Buffer.alloc(1280);
+  // Bytes captured from the emulator. Everything outside these ranges is zero.
+  expected.write('47650d000d0044454d4f20202020424153424e0d000000202020202020202001', 0x30, 'hex');
+  expected.write('52650a00a52022484922000000', 0x100, 'hex');
+  assert.deepEqual(Buffer.from(pack(program, 'DEMO')), expected);
+});
+
+test('language affects diagnostics and leaves the cassette unchanged', () => {
+  assert.throws(() => compile('10 END\n10 END', 'nl'), /Regel 2.*Regelnummer 10/);
+  assert.throws(() => compile('10 END\n10 END', 'en'), /Row 2.*Duplicate line number 10/);
+  const image = lang => pack(compile('10 PRINT "TEST"', lang).program, 'TEST', lang);
+  assert.deepEqual(image('nl'), image('en'));
+});

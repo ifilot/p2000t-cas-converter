@@ -51,38 +51,41 @@ const Cassette = (() => {
     return bytes;
   }
 
-  function compile(source) {
+  function compile(source, language = 'en') {
     const lines = new Map();
     for (const [index, raw] of source.split(/\r\n?|\n/).entries()) {
-      const fail = reason => { throw Error(`Row ${index + 1} — ${reason}`); };
-      if (/[^ -~\t]/.test(raw)) fail('Use printable ASCII or CHR$() for special characters.');
+      const fail = (en, nl) => {
+        const message = language === 'nl' ? `Regel ${index + 1} — ${nl}` : `Row ${index + 1} — ${en}`;
+        throw Error(message);
+      };
+      if (/[^ -~\t]/.test(raw)) fail('Use printable ASCII or CHR$() for special characters.', 'Gebruik afdrukbare ASCII-tekens of CHR$() voor speciale tekens.');
       const line = raw.replace(/\t/g, ' ').trimStart();
       if (!line) continue;
-      if (line.length > 255) fail('Limit each line to 255 characters.');
+      if (line.length > 255) fail('Limit each line to 255 characters.', 'Gebruik maximaal 255 tekens per regel.');
       const match = /^(\d+) *(.*)$/.exec(line);
-      if (!match) fail('Start with a BASIC line number.');
+      if (!match) fail('Start with a BASIC line number.', 'Begin met een BASIC-regelnummer.');
       const number = Number(match[1]);
-      if (number > 65529) fail('Line numbers must be 0–65529.');
-      if (lines.has(number)) fail(`Duplicate line number ${number}.`);
-      if (!match[2]) fail('Add a statement after the line number.');
+      if (number > 65529) fail('Line numbers must be 0–65529.', 'Gebruik regelnummers van 0 tot en met 65529.');
+      if (lines.has(number)) fail(`Duplicate line number ${number}.`, `Regelnummer ${number} komt meer dan eens voor.`);
+      if (!match[2]) fail('Add a statement after the line number.', 'Zet een opdracht achter het regelnummer.');
       const bytes = tokenize(match[2]);
-      if (bytes.length > 255) fail('Tokenized line exceeds 255 bytes.');
+      if (bytes.length > 255) fail('Tokenized line exceeds 255 bytes.', 'Na omzetting is deze regel langer dan 255 bytes.');
       lines.set(number, bytes);
     }
-    if (!lines.size) throw Error('Enter a numbered BASIC program.');
+    if (!lines.size) throw Error(language === 'nl' ? 'Voer een BASIC-programma met regelnummers in.' : 'Enter a numbered BASIC program.');
     const program = [];
     for (const [number, bytes] of [...lines].sort(([a],[b]) => a-b)) {
       const next = base + program.length + bytes.length + 5;
-      if (next + 2 > 0x10000) throw Error('Program exceeds the P2000T address space.');
+      if (next + 2 > 0x10000) throw Error(language === 'nl' ? 'Het programma past niet in de adresruimte van de P2000T.' : 'Program exceeds the P2000T address space.');
       program.push(next & 255, next >> 8, number & 255, number >> 8, ...bytes, 0);
     }
     program.push(0, 0);
     return {program: Uint8Array.from(program), count: lines.size};
   }
 
-  function pack(program, name) {
+  function pack(program, name, language = 'en') {
     if (!/^[\w -]{1,16}$/.test(name) || !name.trim())
-      throw Error('Use 1–16 letters, digits, spaces, hyphens or underscores.');
+      throw Error(language === 'nl' ? 'Gebruik 1–16 letters, cijfers, spaties, koppeltekens of lage streepjes.' : 'Use 1–16 letters, digits, spaces, hyphens or underscores.');
     const blocks = Math.ceil(program.length / 1024);
     const file = new Uint8Array(blocks * 1280);
     for (let i = 0; i < blocks; i++) {

@@ -67,3 +67,21 @@ h2{font-size:16px;gap:7px}
 }
 @media(max-width:420px){.actions svg{display:none}.output{padding:20px}.status{font-size:12px}.tape span{font-size:14px}}
 @media(forced-colors:active){pre{display:none}textarea{color:CanvasText}}
+html[lang=nl] div[lang=en],html[lang=en] div[lang=nl]{display:none}
+.tools,.languages{display:flex;align-items:center;gap:22px}
+.languages{gap:0;border:1px solid #d5d4cd;border-radius:8px;padding:3px}
+.languages button{font-size:13px;border-radius:5px;padding:6px 10px}
+.languages [aria-pressed=true]{color:white;background:var(--ink)}
+.guide{margin-top:24px;padding:24px;line-height:1.55}
+.guide p{max-width:85ch;margin:12px 0;color:#50524e}
+.guide code{font:0.94em var(--mono);color:#205795;white-space:nowrap}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+summary:hover{color:#bd4118}
+@media(max-width:480px){
+.tools{gap:12px}
+.languages button{padding:5px 7px}
+.brand{font-size:19px;gap:6px}
+.brand svg{width:26px}
+.guide{padding:18px}
+#help svg,.toolbar h2 svg{display:none}
+}

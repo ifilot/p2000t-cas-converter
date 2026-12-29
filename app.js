@@ -6,6 +6,32 @@ const highlight = get('highlight');
 const state = get('state');
 const download = get('download');
 let previous = '';
+let language = 'nl';
+const examples = {
+  nl: source.defaultValue,
+  en: source.defaultValue.replace('HALLO', 'HELLO').replace('IN HET KWADRAAT IS', 'SQUARED IS')
+};
+const labels = document.querySelectorAll('[data-en]');
+for (const label of labels) label.dataset.nl = label.textContent;
+
+function setLanguage(next) {
+  const showingExample = source.value === examples[language];
+  language = next;
+  document.documentElement.lang = next;
+  document.title = next === 'nl' ? 'BASIC naar CAS · Philips P2000T' : 'BASIC to CAS · Philips P2000T';
+  for (const label of labels) label.textContent = label.dataset[next];
+  for (const code of ['nl','en']) get(code).setAttribute('aria-pressed', code === next);
+  source.setAttribute('aria-label', next === 'nl' ? 'BASIC-code' : 'BASIC source');
+  source.placeholder = next === 'nl' ? '10 PRINT "HALLO"' : '10 PRINT "HELLO"';
+  if (showingExample) source.value = examples[next];
+  render();
+}
+for (const code of ['nl','en']) {
+  get(code).onclick = () => {
+    setLanguage(code);
+    try { localStorage.setItem('p2000t-cas-language', code); } catch { /* Storage is optional. */ }
+  };
+}
 
 function syncScroll() {
   highlight.scrollTop = source.scrollTop;
@@ -38,11 +64,15 @@ function update() {
   const name = nameInput.value.trim();
   get('label').textContent = name;
   try {
-    const {program, count} = Cassette.compile(source.value);
-    const file = Cassette.pack(program, name);
-    state.textContent = program.length > 0xa000 - 0x6547 ? 'Requires expanded RAM' : 'Ready to convert';
+    const {program, count} = Cassette.compile(source.value, language);
+    const file = Cassette.pack(program, name, language);
+    const nl = language === 'nl';
+    state.textContent = program.length > 0xa000 - 0x6547
+      ? (nl ? 'Geheugenuitbreiding nodig' : 'Requires expanded RAM')
+      : (nl ? 'Klaar voor omzetting' : 'Ready to convert');
     state.className = '';
-    get('stats').textContent = `${count} line${count === 1 ? '' : 's'}  ·  ${program.length} bytes`;
+    const unit = nl ? (count === 1 ? 'regel' : 'regels') : (count === 1 ? 'line' : 'lines');
+    get('stats').textContent = `${count} ${unit}  ·  ${program.length} bytes`;
     download.disabled = false;
     return file;
   } catch (error) {
@@ -68,8 +98,8 @@ get('clear').onclick = () => {
   if (source.value) replaceSource('');
 };
 get('example').onclick = () => {
-  if (!source.value.trim() || source.value === source.defaultValue ||
-      confirm('Replace your code with the example?')) replaceSource(source.defaultValue);
+  if (!source.value.trim() || source.value === examples[language] ||
+      confirm(language === 'nl' ? 'Je code vervangen door het voorbeeld?' : 'Replace your code with the example?')) replaceSource(examples[language]);
 };
 source.onkeydown = event => {
   if ((event.ctrlKey || event.metaKey) && event.key === 'z' && !source.value && previous) {
@@ -86,4 +116,8 @@ download.onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 };
-render();
+let initialLanguage = 'nl';
+try {
+  if (localStorage.getItem('p2000t-cas-language') === 'en') initialLanguage = 'en';
+} catch { /* Use Dutch when browser storage is disabled. */ }
+setLanguage(initialLanguage);
