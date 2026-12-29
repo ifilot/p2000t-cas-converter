@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 224">
+<defs>
+ <linearGradient id="shell" x2="0" y2="1"><stop stop-color="#393938"/><stop offset="1" stop-color="#232321"/></linearGradient>
+ <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#555552" d="M0 1H4"/></pattern>
+ <g id="screw"><circle r="6" fill="#141412"/><circle r="4" fill="#afada0"/><path stroke="#333" stroke-width="1.7" d="M-3 0H3M0-3V3" transform="rotate(30)"/></g>
+ <g id="wheel"><circle r="26" fill="#161615"/><circle r="20" fill="#eee9dc"/><circle r="13" fill="#252624" stroke="#252624" stroke-width="8" stroke-dasharray="6.8 6.81"/></g>
+</defs>
+<rect y="2" width="360" height="222" rx="13" fill="#131313"/>
+<rect x="2" y="1" width="356" height="219" rx="12" fill="url(#shell)" stroke="#494945" stroke-width="2"/>
+<rect x="6" y="6" width="348" height="207" rx="9" fill="url(#ribs)" opacity=".55"/>
+<rect x="21" y="16" width="318" height="150" rx="10" fill="#f3eedc" stroke="#171717" stroke-width="4"/>
+<rect x="32" y="27" width="25" height="25" rx="3" fill="#242424"/>
+<text x="44" y="46" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="18" fill="white">A</text>
+<path stroke="#969286" d="M67 50H325"/>
+<path fill="#f6b83f" d="M23 63H337V82H23Z"/>
+<path fill="#f2802c" d="M23 82H337V101H23Z"/>
+<path fill="#e94e22" d="M23 101H337V120H23Z"/>
+<path fill="#b73523" d="M23 120H337V135H23Z"/>
+<rect x="67" y="65" width="226" height="68" rx="32" fill="#222221" stroke="#eee9dc" stroke-width="3"/>
+<use xlink:href="#wheel" x="103" y="99"/><use xlink:href="#wheel" x="257" y="99"/>
+<rect x="140" y="82" width="80" height="34" rx="5" fill="#99988e"/>
+<path fill="#141414" d="M140 87Q140 82 145 82H164Q171 99 164 116H145Q140 116 140 111ZM220 87Q220 82 215 82H207Q200 99 207 116H215Q220 116 220 111Z"/>
+<path stroke="#eee9dc" d="M170 85V90M175 85V90M180 85V94M185 85V90M190 85V90M195 85V90M200 85V90"/>
+<g font-family="Arial,sans-serif" font-weight="bold" fill="#272726"><text x="34" y="156" font-size="15" letter-spacing="1">P2000T</text><text x="325" y="155" font-size="11" text-anchor="end" letter-spacing="2">BASIC</text></g>
+<path d="M61 220L75 178Q76 174 81 174H279Q284 174 285 178L299 220Z" stroke="#141414" stroke-width="3" fill="#383835"/>
+<path d="M66 217L79 178H281L294 217" fill="none" stroke="#5b5b58"/>
+<g fill="#141413"><circle cx="100" cy="204" r="9"/><circle cx="260" cy="204" r="9"/><rect x="126" y="191" width="13" height="12" rx="3"/><rect x="221" y="191" width="13" height="12" rx="3"/></g>
+<use xlink:href="#screw" x="180" y="187"/><use xlink:href="#screw" x="13" y="13"/><use xlink:href="#screw" x="347" y="13"/><use xlink:href="#screw" x="13" y="207"/><use xlink:href="#screw" x="347" y="207"/>
+</svg>

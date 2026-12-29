@@ -1,0 +1,69 @@
+*{box-sizing:border-box}
+:root{--border:#deddd6;--ink:#212321;--muted:#63645f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:#f7f6f1;font:16px Arial,Helvetica,sans-serif}
+header{border-bottom:1px solid var(--border)}
+nav,main{width:min(1080px,91%);margin:auto}
+nav,.toolbar,.status,.filename{display:flex;align-items:center;justify-content:space-between}
+nav{height:78px}
+.brand,button,h2,footer,.actions,#state{display:flex;align-items:center;gap:9px}
+.brand{font:bold 23px var(--mono);letter-spacing:-1px;gap:12px}
+.brand svg{width:34px}
+button{color:inherit;background:none;border:0;font:600 14px Arial,sans-serif;cursor:pointer;padding:9px 0;justify-content:center}
+button:hover{color:#bd4118}
+button svg,h2 svg,footer svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.055em;margin:54px 0 10px;display:flex;align-items:center;gap:.32em}
+h1 svg{width:.82em}
+.intro{margin:0 0 34px;color:var(--muted);font-size:18px;line-height:1.5}
+.grid{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(330px,1fr);gap:24px}
+section,dialog{background:#fff;border:1px solid var(--border);border-radius:15px;box-shadow:0 2px 3px #28241906;overflow:hidden}
+h2{font-size:18px;letter-spacing:-.03em;margin:0;gap:11px}
+h2 svg{width:21px;height:21px}
+.editor{display:flex;flex-direction:column}
+.toolbar{padding:0 23px;height:68px;border-bottom:1px solid var(--border)}
+.actions{gap:20px;color:var(--muted)}
+.actions button{font-size:13px;font-weight:500;gap:6px}
+.actions svg,footer svg{width:16px;height:16px}
+.code{flex:1;position:relative;min-height:320px}
+textarea,pre{position:absolute;inset:0;overflow:auto;white-space:pre;margin:0;padding:21px 24px;font:16px/1.8 var(--mono);tab-size:1;border:0;resize:none;background:transparent;letter-spacing:0}
+textarea{width:100%;height:100%;color:transparent;caret-color:#161717;outline:none}
+textarea:focus{box-shadow:inset 0 0 0 2px #e975413d}
+textarea::selection{background:#fa985a55}
+pre{overflow:hidden;pointer-events:none}
+.comment{color:#788276}
+.number{color:#c24a1f}
+.keyword{color:#295da5}
+.string{color:#00805f}
+.status{border-top:1px solid var(--border);min-height:50px;padding:12px 22px;gap:8px;color:var(--muted);font-size:13px;line-height:1.4;background:#fcfcfa}
+#state:before{content:"";width:8px;height:8px;border-radius:50%;background:#359567;flex:none}
+#state.error{color:#a63611}
+#state.error:before{background:#db5622}
+#stats{white-space:pre}
+.output{padding:23px 26px 26px}
+.tape{position:relative;width:89%;margin:30px auto;filter:drop-shadow(0 6px 5px #31240524)}
+.tape img{display:block;width:100%}
+.tape span{position:absolute;top:11.5%;left:20%;font:bold 16px/1.4 var(--mono);letter-spacing:.06em}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:9px}
+.filename{border:1px solid #cecec7;border-radius:8px;padding:0 14px;height:46px;color:#777872;font:16px var(--mono)}
+.filename:focus-within{outline:2px solid #ea702d}
+input{border:none;outline:none;min-width:0;flex:1;color:var(--ink);font:inherit}
+#download,dialog button{background:#ed5925;color:white;width:100%;padding:16px;border-radius:8px;font-size:16px;margin-top:18px}
+#download:hover,dialog button:hover{background:#ce4314}
+#download:disabled{background:#aaa9a4;cursor:default}
+footer{justify-content:center;color:var(--muted);font-size:13px;margin:26px 0 40px}
+dialog{max-width:min(480px,94%);padding:26px;overflow:auto;color:inherit;line-height:1.5}
+dialog::backdrop{background:#16141165}
+ol{padding-left:22px}
+li{margin:12px 0}
+@media(max-width:820px){
+.grid{grid-template-columns:100%}
+.tape{max-width:280px}
+h1{margin-top:32px}
+.intro{font-size:16px;margin-bottom:24px}
+nav{height:64px}
+.toolbar,.status{padding-inline:15px}
+.actions{gap:12px}
+textarea,pre{padding:16px;font-size:14px}
+h2{font-size:16px;gap:7px}
+}
+@media(max-width:420px){.actions svg{display:none}.output{padding:20px}.status{font-size:12px}.tape span{font-size:14px}}
+@media(forced-colors:active){pre{display:none}textarea{color:CanvasText}}
